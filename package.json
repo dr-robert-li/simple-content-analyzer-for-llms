@@ -1,0 +1,49 @@
+{
+  "name": "simple-content-analyzer-for-llms",
+  "version": "1.0.0",
+  "description": "A WordPress plugin to analyze post/page content with LLMs for readability, indexability, improvements, and cross-post strategies.",
+  "main": "simple-content-analyzer-for-llms.php",
+  "scripts": {
+    "build": "echo 'Build script placeholder - add webpack/gulp/etc. configuration as needed'",
+    "dev": "echo 'Development script placeholder'",
+    "test": "echo 'Test script placeholder'",
+    "lint": "echo 'Lint script placeholder'",
+    "format": "echo 'Format script placeholder'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/simple-content-analyzer-for-llms.git"
+  },
+  "keywords": [
+    "wordpress",
+    "plugin",
+    "llm",
+    "ai",
+    "content-analysis",
+    "readability",
+    "seo",
+    "openai",
+    "anthropic",
+    "perplexity",
+    "gemini"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "GPL-2.0-or-later",
+  "bugs": {
+    "url": "https://github.com/your-username/simple-content-analyzer-for-llms/issues"
+  },
+  "homepage": "https://github.com/your-username/simple-content-analyzer-for-llms#readme",
+  "devDependencies": {
+    "@wordpress/scripts": "^26.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "extends @wordpress/browserslist-config"
+  ]
+}

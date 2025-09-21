@@ -1,0 +1,417 @@
+/**
+ * Gutenberg Block Editor Sidebar Styles
+ *
+ * @package SimpleContentAnalyzerForLLMs
+ */
+
+/* Sidebar Panel Styles */
+.scafllm-provider-status {
+    margin-bottom: 15px;
+}
+
+.scafllm-status-indicator {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    width: 100%;
+    text-align: center;
+}
+
+.scafllm-status-indicator.connected {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #a3cfbb;
+}
+
+.scafllm-status-indicator.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f1aeb5;
+}
+
+.scafllm-status-indicator.loading {
+    background-color: #f0f0f1;
+    color: #646970;
+    border: 1px solid #c3c4c7;
+}
+
+/* Rate Limit Styles */
+.scafllm-rate-limit-info {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.scafllm-rate-limit-warning {
+    color: #d63638 !important;
+    font-weight: 600;
+}
+
+/* Error Styles */
+.scafllm-error .components-card__body {
+    background: #f8d7da;
+    border: 1px solid #f1aeb5;
+    border-radius: 4px;
+}
+
+.scafllm-error p {
+    margin: 0;
+    color: #721c24;
+    font-weight: 500;
+}
+
+/* Analysis Results Styles */
+.scafllm-results-container {
+    margin-top: 15px;
+}
+
+.scafllm-results-container .components-card {
+    margin-bottom: 15px;
+}
+
+.scafllm-results-container .components-card__header {
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+/* Score Display */
+.scafllm-score .components-card__body {
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid;
+}
+
+.scafllm-score.excellent .components-card__body {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border-color: #a3cfbb;
+}
+
+.scafllm-score.good .components-card__body {
+    background-color: #fff3cd;
+    color: #664d03;
+    border-color: #ffecb5;
+}
+
+.scafllm-score.needs-improvement .components-card__body {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f1aeb5;
+}
+
+/* Readability Results */
+.scafllm-readability-results .components-card {
+    margin-bottom: 12px;
+}
+
+.scafllm-readability-results .components-card__header {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.scafllm-readability-results ul {
+    margin: 0;
+    padding-left: 16px;
+}
+
+.scafllm-readability-results li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+/* Indexability Results */
+.scafllm-indexability-results .scafllm-factor {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid;
+}
+
+.scafllm-factor.excellent {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border-color: #a3cfbb;
+}
+
+.scafllm-factor.good {
+    background-color: #fff3cd;
+    color: #664d03;
+    border-color: #ffecb5;
+}
+
+.scafllm-factor.needs-improvement {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f1aeb5;
+}
+
+/* Improvement Results */
+.scafllm-improvement-results .components-card__header {
+    background-color: #f0f0f1;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.scafllm-improvement-results ul {
+    margin: 0;
+    padding-left: 16px;
+}
+
+.scafllm-improvement-results li {
+    margin-bottom: 6px;
+    line-height: 1.4;
+    font-size: 13px;
+}
+
+/* Cross-post Results */
+.scafllm-crosspost-results .components-card__header {
+    background-color: #f0f0f1;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.scafllm-crosspost-results .components-card__body p {
+    margin: 0;
+    line-height: 1.4;
+    font-size: 13px;
+}
+
+/* Chat Styles */
+.scafllm-chat-container {
+    margin-top: 10px;
+}
+
+.scafllm-chat-messages {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    height: 200px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.scafllm-chat-message {
+    margin-bottom: 12px;
+    word-wrap: break-word;
+}
+
+.scafllm-message-user .scafllm-message-content {
+    background: #0073aa;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 12px 12px 4px 12px;
+    margin-left: 20px;
+    display: inline-block;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.scafllm-message-assistant .scafllm-message-content {
+    background: #e0e0e0;
+    color: #1d2327;
+    padding: 8px 12px;
+    border-radius: 12px 12px 12px 4px;
+    margin-right: 20px;
+    display: inline-block;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.scafllm-message-error .scafllm-message-content {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 8px 12px;
+    border-radius: 4px;
+    display: inline-block;
+    max-width: 100%;
+    word-wrap: break-word;
+    border: 1px solid #f1aeb5;
+}
+
+.scafllm-message-time {
+    font-size: 11px;
+    color: #646970;
+    margin-top: 4px;
+}
+
+.scafllm-message-user .scafllm-message-time {
+    text-align: right;
+    margin-right: 20px;
+}
+
+.scafllm-message-assistant .scafllm-message-time {
+    text-align: left;
+    margin-left: 20px;
+}
+
+.scafllm-message-error .scafllm-message-time {
+    text-align: left;
+}
+
+/* Chat Input */
+.scafllm-chat-input-container .components-textarea-control__input {
+    resize: vertical;
+    min-height: 60px;
+}
+
+/* Spinner Override for Gutenberg */
+.scafllm-chat-container .components-spinner,
+.scafllm-results-container .components-spinner {
+    margin: 0;
+    width: 16px;
+    height: 16px;
+}
+
+/* Button Loading State */
+.components-button.is-busy .scafllm-btn-spinner {
+    margin-right: 8px;
+}
+
+/* Accessibility and Focus States */
+.scafllm-status-indicator:focus,
+.scafllm-factor:focus {
+    outline: 2px solid #007cba;
+    outline-offset: 2px;
+}
+
+/* Panel Body Override */
+.edit-post-sidebar .scafllm-provider-status {
+    margin-bottom: 15px;
+}
+
+.edit-post-sidebar .scafllm-rate-limit-info {
+    margin-bottom: 15px;
+}
+
+/* Responsive Design for Sidebar */
+@media (max-width: 782px) {
+    .scafllm-message-user .scafllm-message-content,
+    .scafllm-message-assistant .scafllm-message-content {
+        max-width: 90%;
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    .scafllm-message-user .scafllm-message-time,
+    .scafllm-message-assistant .scafllm-message-time {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    .scafllm-chat-messages {
+        height: 150px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .scafllm-chat-messages {
+        background: #1e1e1e;
+        border-color: #3c3c3c;
+        color: #fff;
+    }
+
+    .scafllm-message-assistant .scafllm-message-content {
+        background: #3c3c3c;
+        color: #fff;
+    }
+
+    .scafllm-status-indicator.connected {
+        background-color: #0f4c29;
+        color: #7dd87d;
+        border-color: #2d5a3d;
+    }
+
+    .scafllm-status-indicator.error {
+        background-color: #4a1a1a;
+        color: #ff6b6b;
+        border-color: #5c2626;
+    }
+}
+
+/* Animation for Loading States */
+@keyframes scafllm-pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+.scafllm-status-indicator.loading {
+    animation: scafllm-pulse 1.5s ease-in-out infinite;
+}
+
+/* Card Spacing Improvements */
+.scafllm-results-container .components-card:last-child {
+    margin-bottom: 0;
+}
+
+.scafllm-readability-results .components-card:last-child,
+.scafllm-indexability-results .components-card:last-child,
+.scafllm-improvement-results .components-card:last-child,
+.scafllm-crosspost-results .components-card:last-child {
+    margin-bottom: 0;
+}
+
+/* Enhanced Typography */
+.scafllm-results-container .components-card__body p {
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.scafllm-results-container .components-card__body p:last-child {
+    margin-bottom: 0;
+}
+
+/* Improved List Styling */
+.scafllm-results-container ul {
+    list-style-type: disc;
+    margin: 0;
+    padding-left: 20px;
+}
+
+.scafllm-results-container li {
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.scafllm-results-container li:last-child {
+    margin-bottom: 0;
+}
+
+/* Enhanced Button Styling */
+.components-button.is-primary.is-busy {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.components-button.is-destructive.is-small {
+    padding: 4px 8px;
+    font-size: 11px;
+}
+
+/* Improved Scroll Bars */
+.scafllm-chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scafllm-chat-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.scafllm-chat-messages::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.scafllm-chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}

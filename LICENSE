@@ -1,0 +1,114 @@
+MIT License
+
+Copyright (c) 2025 Simple Content Analyzer for LLMs
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ADDITIONAL WARRANTIES AND DISCLAIMERS
+
+API Integration Disclaimer:
+This software integrates with third-party AI services (OpenAI, Anthropic,
+Perplexity, Google Gemini). Users are responsible for:
+- Obtaining valid API keys and accounts with these services
+- Complying with the terms of service of each AI provider
+- Managing API usage costs and rate limits
+- Understanding data handling policies of each provider
+
+Data Privacy Notice:
+- This plugin sends content to third-party AI services for analysis
+- Users should review privacy policies of AI providers before use
+- No content is stored by this plugin beyond WordPress standard caching
+- API keys are encrypted and stored securely using WordPress functions
+
+Security Notice:
+- Regular security updates are the user's responsibility
+- This software includes rate limiting and input validation
+- Users should follow WordPress security best practices
+- Report security issues responsibly to maintainers
+
+Warranty Limitations:
+- AI analysis results are provided for informational purposes only
+- Accuracy of AI-generated suggestions is not guaranteed
+- Users should review all AI recommendations before implementation
+- The software does not guarantee specific SEO or content performance results
+
+Third-Party Services:
+This software may cease to function if third-party AI services:
+- Change their APIs without notice
+- Modify their terms of service
+- Discontinue their services
+- Implement breaking changes
+
+The maintainers will make reasonable efforts to update the software for
+compatibility but cannot guarantee continuous functionality with all providers.
+
+Support and Maintenance:
+- This software is provided as open source
+- Community support is available through standard channels
+- Professional support may be available separately
+- Feature requests and bug reports are handled on a best-effort basis
+
+Liability Limitations:
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+This includes but is not limited to:
+- API costs incurred through usage of third-party services
+- Content analysis inaccuracies or errors
+- Security breaches involving third-party services
+- Data loss or corruption
+- Website performance impacts
+- SEO or content performance results
+
+Indemnification:
+Users agree to indemnify and hold harmless the authors and contributors from
+any claims, damages, or expenses arising from their use of this software,
+including but not limited to violations of third-party service terms,
+privacy regulations, or content policies.
+
+Compliance Requirements:
+Users are responsible for ensuring compliance with:
+- Local data protection regulations (GDPR, CCPA, etc.)
+- Industry-specific compliance requirements
+- Third-party service terms and conditions
+- Content licensing and copyright laws
+- Accessibility standards and requirements
+
+Modification and Distribution:
+- Modifications to this software must retain this license
+- Commercial use is permitted under the terms of this license
+- Attribution to original authors is required
+- Derivative works must clearly indicate modifications made
+
+Termination:
+This license may be terminated if users violate its terms. Upon termination,
+users must cease all use and distribution of the software and destroy all copies.
+
+Governing Law:
+This license shall be governed by and construed in accordance with the laws
+of the jurisdiction where the software is primarily developed and maintained,
+without regard to conflict of law principles.
+
+For questions about this license, please contact the project maintainers
+through the official project repository or communication channels.

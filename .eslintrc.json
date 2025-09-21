@@ -1,0 +1,54 @@
+{
+  "env": {
+    "browser": true,
+    "es6": true,
+    "node": true,
+    "jquery": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "@wordpress/eslint-config"
+  ],
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "module",
+    "ecmaFeatures": {
+      "jsx": true
+    }
+  },
+  "globals": {
+    "wp": "readonly",
+    "jQuery": "readonly",
+    "$": "readonly",
+    "scafllmClassicEditor": "readonly",
+    "scafllmAdmin": "readonly",
+    "SCAFLLM": "writable"
+  },
+  "rules": {
+    "indent": ["error", 4],
+    "linebreak-style": ["error", "unix"],
+    "quotes": ["error", "single"],
+    "semi": ["error", "always"],
+    "no-console": "warn",
+    "no-debugger": "error",
+    "no-unused-vars": "warn",
+    "no-undef": "error",
+    "camelcase": "off",
+    "yoda": "off"
+  },
+  "overrides": [
+    {
+      "files": ["assets/js/**/*.js"],
+      "env": {
+        "browser": true
+      }
+    },
+    {
+      "files": ["webpack.config.js", "postcss.config.js"],
+      "env": {
+        "node": true,
+        "browser": false
+      }
+    }
+  ]
+}

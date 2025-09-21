@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<ruleset name="Simple Content Analyzer for LLMs">
+    <description>PHP CodeSniffer configuration for Simple Content Analyzer for LLMs</description>
+
+    <!-- Check all PHP files in the plugin -->
+    <file>.</file>
+
+    <!-- Exclude vendor and build directories -->
+    <exclude-pattern>vendor/*</exclude-pattern>
+    <exclude-pattern>build/*</exclude-pattern>
+    <exclude-pattern>node_modules/*</exclude-pattern>
+    <exclude-pattern>tests/*</exclude-pattern>
+
+    <!-- Use WordPress coding standards -->
+    <rule ref="WordPress">
+        <!-- Allow short array syntax -->
+        <exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
+
+        <!-- Allow assignment in conditions -->
+        <exclude name="WordPress.CodeAnalysis.AssignmentInCondition"/>
+
+        <!-- Allow multiple assignments -->
+        <exclude name="Squiz.PHP.DisallowMultipleAssignments"/>
+
+        <!-- Exclude filename rules for compatibility -->
+        <exclude name="WordPress.Files.FileName"/>
+
+        <!-- Allow closures -->
+        <exclude name="WordPress.WhiteSpace.ControlStructureSpacing.NoSpaceAfterCloseParenthesis"/>
+    </rule>
+
+    <!-- Use WordPress-Extra rules -->
+    <rule ref="WordPress-Extra">
+        <!-- Exclude comment rules for generated code -->
+        <exclude name="Squiz.Commenting.FileComment"/>
+        <exclude name="Squiz.Commenting.ClassComment"/>
+        <exclude name="Squiz.Commenting.FunctionComment"/>
+        <exclude name="Squiz.Commenting.VariableComment"/>
+    </rule>
+
+    <!-- Use WordPress-Docs rules for documentation -->
+    <rule ref="WordPress-Docs"/>
+
+    <!-- Check for PHP 7.4+ compatibility -->
+    <config name="minimum_supported_wp_version" value="5.0"/>
+    <config name="testVersion" value="7.4-"/>
+
+    <!-- Set text domain -->
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="simple-content-analyzer-for-llms"/>
+            </properties>
+        </rule>
+
+    <!-- Enforce prefix for hooks and functions -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="scafllm"/>
+                <element value="SCAFLLM"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Allow long lines for readability in some cases -->
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="120"/>
+            <property name="absoluteLineLimit" value="150"/>
+        </properties>
+    </rule>
+
+    <!-- Set tab width -->
+    <arg name="tab-width" value="4"/>
+
+    <!-- Show progress -->
+    <arg value="p"/>
+
+    <!-- Show sniff codes -->
+    <arg value="s"/>
+
+    <!-- Enable colors -->
+    <arg name="colors"/>
+
+    <!-- Show only errors and warnings -->
+    <arg value="n"/>
+</ruleset>

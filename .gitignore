@@ -1,0 +1,147 @@
+# Simple Content Analyzer for LLMs - Git Ignore File
+
+# Environment and Secret Files
+.env
+.env.local
+.env.production
+.env.staging
+*.key
+*.pem
+*.p12
+
+# API Keys and Sensitive Data
+api-keys.txt
+secrets.txt
+config.local.php
+
+# Dependencies
+/vendor/
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build Output
+/build/
+/dist/
+*.min.js
+*.min.css
+/assets/build/
+
+# PHP
+composer.phar
+composer.lock
+
+# Testing
+/tests/coverage/
+phpunit.xml.local
+.phpunit.result.cache
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# WordPress Specific
+wp-config.php
+wp-content/uploads/
+wp-content/cache/
+wp-content/backup-db/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+
+# Logs
+*.log
+/logs/
+error_log
+debug.log
+
+# Temporary Files
+*.tmp
+*.temp
+.cache/
+.sass-cache/
+
+# Package Managers
+package-lock.json
+yarn.lock
+composer.lock
+
+# Compiled Assets
+*.map
+*.bundle.js
+*.bundle.css
+
+# WordPress Plugin Specific
+/languages/*.mo
+/languages/*.pot
+
+# Backup Files
+*.bak
+*.backup
+*.old
+
+# Archive Files
+*.zip
+*.tar.gz
+*.rar
+
+# Security
+.htaccess.bak
+robots.txt.bak
+
+# Development Tools
+.eslintcache
+.stylelintcache
+.cache
+.parcel-cache
+
+# Documentation Build
+/docs/_build/
+/docs/.doctrees/
+
+# Database
+*.sql
+*.sqlite
+*.db
+
+# Local Configuration
+local-config.php
+wp-config-local.php
+
+# Plugin Specific Uploads
+/uploads/
+/cache/
+
+# WordPress Core Files (if developing locally)
+/wordpress/
+/wp/
+/wp-admin/
+/wp-includes/
+
+# Ignore everything in wp-content except this plugin
+# (if this gitignore is placed in wp-content)
+# /*
+# !plugins/
+# !themes/
+# plugins/*
+# !plugins/simple-content-analyzer-for-llms/
+
+# Miscellaneous
+*.orig
+*.rej
+.phpcs.xml.local
+*CLAUDE*

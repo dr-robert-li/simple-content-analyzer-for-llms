@@ -1,0 +1,349 @@
+<?php
+/**
+ * OpenAI Provider Class
+ *
+ * @package SimpleContentAnalyzerForLLMs
+ * @subpackage Providers
+ */
+
+// Prevent direct access
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * OpenAI GPT-5 Provider implementation
+ *
+ * QA Test Plan:
+ * - Unit Test: Verify API request formatting
+ * - Integration Test: Test actual API calls with valid keys
+ * - Security Test: Ensure API key is never logged
+ * - Performance Test: Test response time and error handling
+ */
+class SCAFLLM_OpenAI_Provider extends SCAFLLM_Provider_Base {
+
+    /**
+     * Initialize OpenAI provider settings
+     *
+     * Security: No sensitive data in initialization
+     */
+    protected function init_provider() {
+        $this->provider_name = 'openai';
+        $this->api_endpoint = 'https://api.openai.com/v1/chat/completions';
+        $this->default_model = 'gpt-4';
+        $this->timeout = 45; // OpenAI can be slower for complex analysis
+    }
+
+    /**
+     * Analyze content using OpenAI GPT
+     *
+     * @param string $content Content to analyze
+     * @param string $analysis_type Type of analysis
+     * @return array|WP_Error Analysis results or error
+     *
+     * QA Test: Verify all analysis types return properly formatted results
+     * Security: Content is sanitized before sending to API
+     */
+    public function analyze_content($content, $analysis_type = 'readability') {
+        // Validate inputs
+        $content_validation = $this->validate_content_length($content);
+        if (is_wp_error($content_validation)) {
+            return $content_validation;
+        }
+
+        // Sanitize content
+        $content = $this->sanitize_content($content);
+
+        // Format prompt based on analysis type
+        $prompt = $this->format_analysis_prompt($content, $analysis_type);
+
+        // Prepare request data
+        $request_data = array(
+            'model' => $this->default_model,
+            'messages' => array(
+                array(
+                    'role' => 'system',
+                    'content' => $this->get_system_prompt($analysis_type)
+                ),
+                array(
+                    'role' => 'user',
+                    'content' => $prompt
+                )
+            ),
+            'max_tokens' => 1500,
+            'temperature' => 0.3,
+            'top_p' => 1.0,
+            'frequency_penalty' => 0.0,
+            'presence_penalty' => 0.0
+        );
+
+        // Prepare headers
+        $headers = array(
+            'Authorization' => 'Bearer ' . $this->api_key,
+        );
+
+        // Make API request
+        $response = $this->make_request($this->api_endpoint, $request_data, $headers);
+
+        if (is_wp_error($response)) {
+            return $response;
+        }
+
+        // Parse and format response
+        return $this->parse_analysis_response($response, $analysis_type);
+    }
+
+    /**
+     * Handle chat request
+     *
+     * @param string $message User message
+     * @param array $context Conversation context
+     * @return array|WP_Error Chat response or error
+     *
+     * Security: Messages are sanitized and context is limited
+     */
+    public function handle_chat($message, $context = array()) {
+        // Sanitize message
+        $message = sanitize_text_field($message);
+
+        if (empty($message)) {
+            return new WP_Error(
+                'empty_message',
+                __('Message cannot be empty', 'simple-content-analyzer-for-llms')
+            );
+        }
+
+        // Build conversation history
+        $messages = array(
+            array(
+                'role' => 'system',
+                'content' => 'You are a helpful content analysis assistant. Provide concise, actionable advice about content improvement, readability, SEO, and writing best practices. Keep responses under 200 words.'
+            )
+        );
+
+        // Add conversation history (limited to last 6 messages for context)
+        if (isset($context['history']) && is_array($context['history'])) {
+            $history = array_slice($context['history'], -6);
+            foreach ($history as $msg) {
+                if (isset($msg['role']) && isset($msg['content'])) {
+                    $messages[] = array(
+                        'role' => sanitize_text_field($msg['role']),
+                        'content' => sanitize_textarea_field($msg['content'])
+                    );
+                }
+            }
+        }
+
+        // Add current message
+        $messages[] = array(
+            'role' => 'user',
+            'content' => $message
+        );
+
+        // Prepare request
+        $request_data = array(
+            'model' => $this->default_model,
+            'messages' => $messages,
+            'max_tokens' => 300,
+            'temperature' => 0.7,
+            'top_p' => 1.0,
+        );
+
+        $headers = array(
+            'Authorization' => 'Bearer ' . $this->api_key,
+        );
+
+        // Make request
+        $response = $this->make_request($this->api_endpoint, $request_data, $headers);
+
+        if (is_wp_error($response)) {
+            return $response;
+        }
+
+        // Extract response
+        if (isset($response['choices'][0]['message']['content'])) {
+            return array(
+                'response' => trim($response['choices'][0]['message']['content']),
+                'usage' => $response['usage'] ?? array(),
+            );
+        }
+
+        return new WP_Error(
+            'invalid_response',
+            __('Invalid response from OpenAI API', 'simple-content-analyzer-for-llms')
+        );
+    }
+
+    /**
+     * Test API connection
+     *
+     * @return bool|WP_Error True if connected, error otherwise
+     *
+     * QA Test: Verify connection test works with valid and invalid keys
+     */
+    public function test_connection() {
+        if (empty($this->api_key)) {
+            return new WP_Error(
+                'no_api_key',
+                __('OpenAI API key is required', 'simple-content-analyzer-for-llms')
+            );
+        }
+
+        // Simple test request
+        $request_data = array(
+            'model' => $this->default_model,
+            'messages' => array(
+                array(
+                    'role' => 'user',
+                    'content' => 'Hello'
+                )
+            ),
+            'max_tokens' => 5
+        );
+
+        $headers = array(
+            'Authorization' => 'Bearer ' . $this->api_key,
+        );
+
+        $response = $this->make_request($this->api_endpoint, $request_data, $headers);
+
+        if (is_wp_error($response)) {
+            return $response;
+        }
+
+        if (isset($response['choices'][0]['message'])) {
+            return true;
+        }
+
+        return new WP_Error(
+            'connection_failed',
+            __('Failed to connect to OpenAI API', 'simple-content-analyzer-for-llms')
+        );
+    }
+
+    /**
+     * Get system prompt for analysis type
+     *
+     * @param string $analysis_type Type of analysis
+     * @return string System prompt
+     */
+    private function get_system_prompt($analysis_type) {
+        $prompts = array(
+            'readability' => 'You are an expert content analyst. Provide readability analysis with specific, actionable feedback. Always return a JSON response with "score" (0-100), "feedback" (string), and "suggestions" (array of strings).',
+
+            'indexability' => 'You are an AI search optimization expert. Analyze content for LLM/AI search indexability. Return JSON with "factors" (object with scores 1-10 for: content_quality, keyword_relevance, structure_clarity, information_density, context_completeness) and "recommendations" (array of strings).',
+
+            'improvements' => 'You are a content improvement specialist. Provide categorized improvement suggestions. Return JSON with categories as keys (content_structure, clarity_flow, engagement, seo_optimization, call_to_action) and arrays of suggestions as values.',
+
+            'cross_post' => 'You are a social media strategist. Provide platform-specific adaptations. Return JSON with platform names as keys (twitter, linkedin, facebook, instagram) and optimized content as values.'
+        );
+
+        return $prompts[$analysis_type] ?? $prompts['readability'];
+    }
+
+    /**
+     * Parse analysis response from OpenAI
+     *
+     * @param array $response API response
+     * @param string $analysis_type Type of analysis
+     * @return array|WP_Error Parsed results or error
+     */
+    private function parse_analysis_response($response, $analysis_type) {
+        if (!isset($response['choices'][0]['message']['content'])) {
+            return new WP_Error(
+                'invalid_response',
+                __('Invalid response from OpenAI API', 'simple-content-analyzer-for-llms')
+            );
+        }
+
+        $content = trim($response['choices'][0]['message']['content']);
+
+        // Try to parse as JSON first
+        $json_data = json_decode($content, true);
+        if (json_last_error() === JSON_ERROR_NONE) {
+            return $this->format_analysis_results($json_data, $analysis_type);
+        }
+
+        // Fallback: parse structured text response
+        return $this->parse_text_response($content, $analysis_type);
+    }
+
+    /**
+     * Format analysis results
+     *
+     * @param array $data Parsed data
+     * @param string $analysis_type Type of analysis
+     * @return array Formatted results
+     */
+    private function format_analysis_results($data, $analysis_type) {
+        switch ($analysis_type) {
+            case 'readability':
+                return array(
+                    'score' => isset($data['score']) ? intval($data['score']) : 75,
+                    'feedback' => isset($data['feedback']) ? sanitize_text_field($data['feedback']) : '',
+                    'suggestions' => isset($data['suggestions']) && is_array($data['suggestions'])
+                        ? array_map('sanitize_text_field', $data['suggestions'])
+                        : array()
+                );
+
+            case 'indexability':
+                return array(
+                    'factors' => isset($data['factors']) && is_array($data['factors'])
+                        ? array_map('intval', $data['factors'])
+                        : array(),
+                    'recommendations' => isset($data['recommendations']) && is_array($data['recommendations'])
+                        ? array_map('sanitize_text_field', $data['recommendations'])
+                        : array()
+                );
+
+            case 'improvements':
+                $formatted = array();
+                foreach ($data as $category => $suggestions) {
+                    if (is_array($suggestions)) {
+                        $formatted[sanitize_key($category)] = array_map('sanitize_text_field', $suggestions);
+                    }
+                }
+                return $formatted;
+
+            case 'cross_post':
+                $formatted = array();
+                foreach ($data as $platform => $content) {
+                    if (is_string($content)) {
+                        $formatted[sanitize_key($platform)] = sanitize_textarea_field($content);
+                    }
+                }
+                return $formatted;
+
+            default:
+                return $data;
+        }
+    }
+
+    /**
+     * Parse text response as fallback
+     *
+     * @param string $content Response content
+     * @param string $analysis_type Type of analysis
+     * @return array Parsed results
+     */
+    private function parse_text_response($content, $analysis_type) {
+        // Basic fallback parsing for when JSON parsing fails
+        switch ($analysis_type) {
+            case 'readability':
+                // Extract score if mentioned
+                preg_match('/score[:\s]*(\d+)/i', $content, $matches);
+                $score = isset($matches[1]) ? intval($matches[1]) : 75;
+
+                return array(
+                    'score' => $score,
+                    'feedback' => sanitize_text_field(substr($content, 0, 500)),
+                    'suggestions' => array(__('Review the detailed feedback above', 'simple-content-analyzer-for-llms'))
+                );
+
+            default:
+                return array(
+                    'analysis' => sanitize_textarea_field($content)
+                );
+        }
+    }
+}
